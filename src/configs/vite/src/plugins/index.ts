@@ -8,6 +8,7 @@ import UnoCSS from 'unocss/vite'
 import { AntDesignVueResolver } from 'unplugin-vue-components/resolvers'
 import IconsResolver from 'unplugin-icons/resolver'
 import Icons from 'unplugin-icons/vite'
+import VueRouter from 'unplugin-vue-router/vite';
 
 /**
  * 获取 Vite 插件配置
@@ -50,5 +51,9 @@ export function getPlugins() {
 
     // 图标
     Icons(),
+    VueRouter({
+      routesFolder: 'src/views',
+      dts: "./types/routes.d.ts",
+    }),
   ]
 }
